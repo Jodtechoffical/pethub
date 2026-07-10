@@ -50,6 +50,7 @@ export const verifyPayment = async (req, res) => {
       shippingCost,
       discount,
       couponCode,
+      deliveryOption,
     } = req.body;
 
     const body = razorpay_order_id + "|" + razorpay_payment_id;
@@ -98,6 +99,7 @@ export const verifyPayment = async (req, res) => {
       paymentMethod: "card",
       paymentStatus: "paid",
       orderStatus: "confirmed",
+      deliveryOption: deliveryOption || "standard",
       shippingCost: shippingCost || 0,
       discount: discount || 0,
       couponCode,

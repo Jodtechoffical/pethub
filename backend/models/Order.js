@@ -48,6 +48,11 @@ const orderSchema = new mongoose.Schema({
     note: String,
     updatedAt: { type: Date, default: Date.now },
   }],
+  deliveryOption: {
+    type: String,
+    enum: ["standard", "express", "priority"],
+    default: "standard",
+  },
   orderStatus: {
     type: String,
     enum: ["pending", "confirmed", "shipped", "delivered", "cancelled"],

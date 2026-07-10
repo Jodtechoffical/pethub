@@ -205,7 +205,7 @@ const HeroSection = () => (
             </motion.div>
           </div>
 
-          <div className="mt-10 sm:mt-12 grid grid-cols-3 gap-4 sm:gap-8 max-w-xl">
+          <div className="mt-10 sm:mt-12 grid grid-cols-3 gap-1 sm:gap-2 max-w-xl">
             <div>
               <p className="text-3xl font-bold text-[#1F2937]">50k+</p>
               <p className="text-sm text-gray-500">Happy Pets</p>

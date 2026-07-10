@@ -2,9 +2,23 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Search, Trash2, X, Check, Loader2, ShoppingCart, ChevronLeft, ChevronRight,
-  Eye, DollarSign, Package, CreditCard, MapPin, Calendar, Clock, RotateCcw,
+  Eye, DollarSign, Package, CreditCard, MapPin, Calendar, Clock, RotateCcw, Truck,
 } from "lucide-react";
 import { getAllOrders, updateOrderStatus, deleteOrder } from "../../api/orderService";
+
+const DELIVERY_OPTIONS = ["standard", "express", "priority"];
+
+const DELIVERY_LABELS = {
+  standard: "Standard",
+  express: "Express",
+  priority: "Priority",
+};
+
+const DELIVERY_STYLES = {
+  standard: "bg-blue-50 text-blue-700 border-blue-200",
+  express: "bg-purple-50 text-purple-700 border-purple-200",
+  priority: "bg-amber-50 text-amber-700 border-amber-200",
+};
 
 const STATUS_OPTIONS = ["pending", "confirmed", "shipped", "delivered", "cancelled"];
 const PAYMENT_OPTIONS = ["pending", "paid", "failed", "refund_pending", "refunded"];
@@ -46,7 +60,7 @@ export default function Orders() {
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
 
   const [statusEditOrder, setStatusEditOrder] = useState(null);
-  const [statusForm, setStatusForm] = useState({ orderStatus: "", paymentStatus: "", cancellationReason: "", refundStatus: "", refundTransactionId: "" });
+  const [statusForm, setStatusForm] = useState({ orderStatus: "", paymentStatus: "", cancellationReason: "", refundStatus: "", refundTransactionId: "", deliveryOption: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [deleteConfirmId, setDeleteConfirmId] = useState(null);
@@ -106,6 +120,7 @@ export default function Orders() {
       const payload = {
         orderStatus: statusForm.orderStatus,
         paymentStatus: statusForm.paymentStatus,
+        deliveryOption: statusForm.deliveryOption,
       };
       if (statusForm.cancellationReason) payload.cancellationReason = statusForm.cancellationReason;
       if (statusForm.refundStatus && statusForm.refundStatus !== "none") payload.refundStatus = statusForm.refundStatus;
@@ -143,6 +158,7 @@ export default function Orders() {
       cancellationReason: order.cancellationReason || "",
       refundStatus: order.refundStatus || "none",
       refundTransactionId: "",
+      deliveryOption: order.deliveryOption || "standard",
     });
   };
 
@@ -249,6 +265,7 @@ export default function Orders() {
                     <th className="text-left p-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Total</th>
                     <th className="text-left p-4 text-xs font-bold text-gray-500 uppercase tracking-wider hidden sm:table-cell">Payment</th>
                     <th className="text-left p-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Status</th>
+                    <th className="text-left p-4 text-xs font-bold text-gray-500 uppercase tracking-wider hidden sm:table-cell">Delivery</th>
                     <th className="text-left p-4 text-xs font-bold text-gray-500 uppercase tracking-wider hidden lg:table-cell">Date</th>
                     <th className="text-right p-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Actions</th>
                   </tr>
@@ -307,6 +324,14 @@ export default function Orders() {
                               </span>
                             )}
                           </div>
+                        </td>
+                        <td className="p-4 hidden sm:table-cell">
+                          <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border ${
+                            DELIVERY_STYLES[order.deliveryOption] || "bg-gray-50 text-gray-600 border-gray-200"
+                          }`}>
+                            <Truck className="w-3 h-3" />
+                            {DELIVERY_LABELS[order.deliveryOption] || order.deliveryOption || "Standard"}
+                          </span>
                         </td>
                         <td className="p-4 hidden lg:table-cell">
                           <div className="flex items-center gap-1.5 text-sm text-gray-500">
@@ -450,6 +475,14 @@ export default function Orders() {
                     <p className="text-xs text-gray-400 font-semibold uppercase mb-1">Coupon</p>
                     <p className="text-sm font-medium text-[#1F2937]">{viewOrder.couponCode || "—"}</p>
                   </div>
+                  <div className="p-4 bg-[#F8FAFC] rounded-xl">
+                    <p className="text-xs text-gray-400 font-semibold uppercase mb-1 flex items-center gap-1">
+                      <Truck className="w-3 h-3" /> Delivery
+                    </p>
+                    <p className="text-sm font-semibold text-[#1F2937]">
+                      {DELIVERY_LABELS[viewOrder.deliveryOption] || viewOrder.deliveryOption || "Standard"}
+                    </p>
+                  </div>
                 </div>
 
                 <div>
@@ -579,6 +612,27 @@ export default function Orders() {
                         }`}
                       >
                         {s.charAt(0).toUpperCase() + s.slice(1)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-semibold text-[#1F2937] mb-2">Delivery Option</label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {DELIVERY_OPTIONS.map((opt) => (
+                      <button
+                        key={opt}
+                        onClick={() => setStatusForm({ ...statusForm, deliveryOption: opt })}
+                        className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-colors ${
+                          statusForm.deliveryOption === opt
+                            ? (DELIVERY_STYLES[opt] + " border-current")
+                            : "bg-white border-[#E5E7EB] text-gray-500 hover:border-[#FF80C7]"
+                        }`}
+                      >
+                        <div className="flex items-center justify-center gap-1">
+                          <Truck className="w-3 h-3" />
+                          {DELIVERY_LABELS[opt]}
+                        </div>
                       </button>
                     ))}
                   </div>

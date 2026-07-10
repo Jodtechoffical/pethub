@@ -93,7 +93,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
           sidebarOpen ? "justify-between px-6" : "justify-center px-0"
         }`}>
           <div className="flex items-center gap-3">
-            <div className="rounded-full bg-green-500 p-2 text-white">
+            <div className="rounded-full bg-[#FF80C7] p-2 text-black">
               <FaPaw size={22} />
             </div>
             {sidebarOpen && (
@@ -125,7 +125,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                   `flex items-center rounded-xl py-3 text-sm font-medium transition-all duration-200 whitespace-nowrap
                   ${
                     isActive
-                      ? "bg-green-500 text-white shadow-lg"
+                      ? "bg-[#FF80C7] p-2 text-black shadow-lg"
                       : "text-gray-700 hover:bg-green-100 hover:text-green-600"
                   }
                   ${

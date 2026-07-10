@@ -5,7 +5,7 @@ import { sendOrderStatusEmail, sendRefundEmail } from "../config/email.js";
 
 export const createOrder = async (req, res) => {
   try {
-    const { items, shippingAddress, paymentMethod, shippingCost, discount, couponCode } = req.body;
+    const { items, shippingAddress, paymentMethod, shippingCost, discount, couponCode, deliveryOption } = req.body;
 
     if (!items || items.length === 0) {
       return res.status(400).json({ message: "No items in order" });
@@ -41,6 +41,7 @@ export const createOrder = async (req, res) => {
       items: orderItems,
       shippingAddress,
       paymentMethod: paymentMethod || "cod",
+      deliveryOption: deliveryOption || "standard",
       shippingCost: shippingCost || 0,
       discount: discount || 0,
       couponCode,
@@ -108,13 +109,14 @@ export const getAllOrders = async (req, res) => {
 
 export const updateOrderStatus = async (req, res) => {
   try {
-    const { orderStatus, paymentStatus, cancellationReason, refundStatus, refundTransactionId } = req.body;
+    const { orderStatus, paymentStatus, cancellationReason, refundStatus, refundTransactionId, deliveryOption } = req.body;
     const order = await Order.findById(req.params.id);
     if (!order) return res.status(404).json({ message: "Order not found" });
 
     const prevStatus = order.orderStatus;
 
     if (orderStatus) order.orderStatus = orderStatus;
+    if (deliveryOption) order.deliveryOption = deliveryOption;
     if (cancellationReason !== undefined) order.cancellationReason = cancellationReason;
 
     // Auto-initiate refund when cancelling a paid card order

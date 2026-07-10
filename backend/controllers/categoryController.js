@@ -67,6 +67,7 @@ export const getCategories = async (req, res) => {
     {
       $project: { products: 0 },
     },
+    { $sort: { name: 1 } },
   ]);
 
   res.json(categories);

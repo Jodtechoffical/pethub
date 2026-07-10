@@ -249,8 +249,11 @@ import {
   AlertCircle,
   Check,
   ChevronDown,
-  Layers,
+  Filter,
   Loader2,
+  PawPrint,
+  Grid3X3,
+  LayoutList,
 } from "lucide-react";
 import api from "../../api/axios";
 import { getImageUrl } from "../../api/imageUtils";

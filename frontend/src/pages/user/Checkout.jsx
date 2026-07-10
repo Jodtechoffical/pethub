@@ -221,6 +221,7 @@ export default function Checkout() {
           quantity: item.quantity,
         })),
         shippingAddress: address,
+        deliveryOption: shippingId,
         shippingCost,
         discount,
         couponCode: appliedCoupon?.code || "",
